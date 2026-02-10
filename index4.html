@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #cc66ff, #9933cc);
+      color: white;
+    }
+    #score {
+      margin-top: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    h2 {
+      margin-top: 40px;
+    }
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 12px 24px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 60%;
+    }
+    .option {
+      background: #ff3399;
+      color: white;
+    }
+    #response {
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: yellow;
+    }
+    #summary {
+      margin-top: 30px;
+      font-size: 1.2em;
+      color: lightyellow;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 8px 0;
+    }
+    #bouquetScene {
+      margin-top: 30px;
+      animation: handOver 2s ease-in-out;
+    }
+    #bouquetScene img {
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+    @keyframes handOver {
+      0% { transform: translateX(-100px) scale(0.8); opacity: 0; }
+      50% { transform: translateX(20px) scale(1.05); opacity: 1; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="score">Score: 0/4</div>
+  <div id="question"></div>
+  <div id="buttons"></div>
+  <div id="response"></div>
+  <div id="summary"></div>
+  <div id="bouquetScene"></div>
+
+  <script>
+    const qa = [
+      { 
+        q: "Will you be my Valentine?", 
+        options: ["Yes ❤️", "No ❌"], 
+        responses: ["Yay! You said YES ❤️", "❌ Invalid choice. System has detected you are already my Valentine."] 
+      },
+      { 
+        q: "Will you marry me?", 
+        options: ["Yes ❤️", "No ❌"], 
+        responses: ["Forever together 💍❤️", "❌ No choice! You are mine already 💕"] 
+      },
+      { 
+        q: "Are you happy with my company?", 
+        options: ["Yes ❤️", "No ❌"], 
+        responses: ["That makes me happiest 💕", "❌ No escape! You love being with me 😘"] 
+      },
+      { 
+        q: "Will you stay till my last breath?", 
+        options: ["Yes ❤️", "No ❌"], 
+        responses: ["Always, till eternity 🌹", "❌ Bound forever! You’re my soulmate 💖"] 
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let chosenAnswers = [];
+
+    function showQuestion() {
+      const scoreDiv = document.getElementById("score");
+      const questionDiv = document.getElementById("question");
+      const buttonsDiv = document.getElementById("buttons");
+      const responseDiv = document.getElementById("response");
+      const summaryDiv = document.getElementById("summary");
+      const bouquetDiv = document.getElementById("bouquetScene");
+
+      questionDiv.innerHTML = "";
+      buttonsDiv.innerHTML = "";
+      responseDiv.innerHTML = "";
+      summaryDiv.innerHTML = "";
+      bouquetDiv.innerHTML = "";
+
+      if (current < qa.length) {
+        scoreDiv.textContent = `Score: ${score}/${qa.length}`;
+        questionDiv.innerHTML = `<h2>${qa[current].q}</h2>`;
+
+        qa[current].options.forEach((opt, index) => {
+          const btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.className = "option";
+          btn.onclick = () => {
+            responseDiv.textContent = qa[current].responses[index];
+            chosenAnswers.push(qa[current].responses[index]);
+            if (index === 0) score++;
+            current++;
+            setTimeout(showQuestion, 2000);
+          };
+          buttonsDiv.appendChild(btn);
+        });
+      } else {
+        scoreDiv.textContent = `Final Score: ${score}/${qa.length}`;
+        questionDiv.innerHTML = "<h2>Thank you 💖</h2>";
+
+        let summaryHTML = "<h3>Your Sweet Choices:</h3><ul>";
+        chosenAnswers.forEach((ans, index) => {
+          summaryHTML += `<li>Q${index + 1}: ${ans}</li>`;
+        });
+        summaryHTML += "</ul>";
+        summaryHTML += "<p>Finally, I’m very happy to be your soul partner. Love you Andi ❤️</p>";
+        summaryDiv.innerHTML = summaryHTML;
+
+        bouquetDiv.innerHTML = `
+          <img src="https://copilot.microsoft.com/th/id/BCO.308d1c57-b944-41b8-9177-bec9daeda08a.png">
+        `;
+      }
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
